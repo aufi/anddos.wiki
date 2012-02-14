@@ -8,6 +8,6 @@ It does not provide protection on lower layers (IP, TCP, ..), which should be so
 Because it is quite fast and nginx provides many useful functions.
 
 ### Does ANDDOS use a behavioral approach?
-Yes. It proceeds beside of an absolute number of requests also their distribution etc. and an algorithm can learn from a traffic.
+Yes. It proceeds requests distribution etc. beside of an absolute number of requests. And an algorithm can learn from a traffic.
 
 Behavioral filtering is buzzword, because non-behavioral approaches have no future.
