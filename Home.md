@@ -20,6 +20,8 @@ Each client is allowed to send first n requests (exclude "attack" time). And aft
 I case of attack, no new clients are added to the list, but they can be removed.
 
 ### Cookie based
+Each client get his own cookie and server requires its presence (and correct value) in next requests.
+The goal is to stop HTTP attacks, that does not wait for a server response, as cheap as possible.
 
 ### Statisics/deviation based
 
