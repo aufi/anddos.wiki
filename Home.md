@@ -7,12 +7,15 @@ It does not provide protection on lower layers (IP, TCP, ..), which should be so
 ### Why is the filter implemented as a nginx module?
 Because it is quite fast and nginx provides many useful functions.
 
+### What is the architecture of ANDDOS module?
+It consists of two parts. **Request handler**, which allow or deny clients requests by lookup to a hashtable. **Learn filter** which saves stats about each client and global server stats to the hashtable.
+
 ### Does ANDDOS use a behavioral approach?
 Yes. It proceeds requests distribution etc. beside of just an absolute number of requests. And an algorithm can learn from a traffic.
 
 Behavioral filtering is a buzzword, because non-behavioral approaches have no future.
 
-## How does it filter requests ?
+## How does it filter requests?
 
 ANDDOS has several "runlevels", normal and under attack basically. It's filtering strategy depends on it's runlevel. A client is defined by IP address and user_agent HTTP header (+cookie), but clients can be aggregated, when necessary (all user_agents to IP and IP to IP range potencially).
 
@@ -24,5 +27,7 @@ Each client get his own cookie and server requires its presence (and correct val
 The goal is to stop HTTP attacks, that does not wait for a server response, as cheap as possible.
 
 ### Statisics/deviation based
+Normal client downloads from server many files (images, css, js). Global server stats are kept and compared to each client stats.
+Normal client uses local cache, so some responses should be responsed with HTTP not-modified 304 code.
 
 ### Historical behavior based
