@@ -4,16 +4,26 @@
 It should restrict DDOS attacks on HTTP level. So it proceeds HTTP request on a webserver/proxy and drops "bad" ones.
 It does not provide protection on lower layers (IP, TCP, ..), which should be solved elsewhere.
 
+### Does ANDDOS use a behavioral approach?
+Yes. It proceeds requests distribution etc. beside of just an absolute number of requests. And an algorithm can learn from a traffic.
+
+Behavioral filtering is a buzzword, because non-behavioral approaches have no future.
+
 ### Why is the filter implemented as a nginx module?
 Because it is quite fast and nginx provides many useful functions.
 
 ### What is the architecture of ANDDOS module?
 It consists of two parts. **Request handler**, which allow or deny clients requests by lookup to a hashtable. **Learn filter** which saves stats about each client and global server stats to the hashtable.
 
-### Does ANDDOS use a behavioral approach?
-Yes. It proceeds requests distribution etc. beside of just an absolute number of requests. And an algorithm can learn from a traffic.
+### Which parameters are considered for filtering?
+I am excluding challenge cookie check, which is not too "smart" filtering.
 
-Behavioral filtering is a buzzword, because non-behavioral approaches have no future.
+An algorithm focuses on parameters provided in app server's response, which should be more credible than request headers.
+
+* response's HTTP code - eg. 304 means, that client has a local cache
+* time taken by request processing - globally for an attack detection and clients making slow requests (?)
+* connection between requests by referrer (?)
+* request division based on response mime-type
 
 ## How does it filter requests?
 
