@@ -22,7 +22,7 @@ An algorithm focuses on parameters provided in app server's response, which shou
 
 * response's HTTP code - eg. 304 means, that client has a local cache
 * time taken by request processing - globally for an attack detection and clients making slow requests (?)
-* connection between requests by referrer (?)
+* web-pass steps sequence (or connection between requests by referrer (?))
 * request division based on response mime-type
 
 ## How does it filter requests?
