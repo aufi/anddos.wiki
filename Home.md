@@ -41,3 +41,7 @@ Normal client downloads from server many files (images, css, js). Global server 
 Normal client uses local cache, so some responses should be responsed with HTTP not-modified 304 code.
 
 ### Historical behavior based
+
+## Examples
+
+ANDDOS captured stats data http://cl.ly/2e1Z313T1c3r1P2m0V1l
