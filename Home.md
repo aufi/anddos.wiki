@@ -20,7 +20,7 @@ I am excluding challenge cookie check, which is not too "smart" filtering.
 
 An algorithm focuses on parameters provided in app server's response, which should be more credible than request headers.
 
-* response's HTTP code - eg. 304 means, that client has a local cache
+* response's HTTP code - eg. 304 means, that client has a local cache (but sending if-modified-since param with timestamp in the future?)
 * time taken by request processing - globally for an attack detection and clients making slow requests (?)
 * web-pass steps sequence (or connection between requests by referrer (?))
 * request division based on response mime-type
